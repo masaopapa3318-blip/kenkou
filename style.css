@@ -2178,6 +2178,9 @@ a.related-card .hub-link { display: inline-block; margin-top: 14px; }
 .recipe-sheet--side-photo .recipe-ingredients li.recipe-group { margin-top: 5px; }
 .recipe-sheet .recipe-photo.recipe-photo--side { width: 62%; height: auto; aspect-ratio: 9 / 10; margin: 14px auto 0; }
 @media (max-width: 640px) { .recipe-sheet .recipe-photo.recipe-photo--side { width: 100%; } }
+/* 作り方の下に添える、ひと工夫の小見出しと説明（干し柿のくるみとバター入れ など） */
+.recipe-body h3.recipe-extra-title { margin-top: 16px; }
+.recipe-extra-text { margin: 0; font-size: .92rem; line-height: 1.8; }
 /* 画面の幅がA4より狭いとき：文字がはみ出さないよう、シートを中身に合わせて伸ばす（印刷には影響しない） */
 @media screen and (min-width: 641px) and (max-width: 900px) {
   .recipe-sheet { aspect-ratio: auto; min-height: 0; }
