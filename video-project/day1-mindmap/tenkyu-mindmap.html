@@ -46,6 +46,10 @@ header.bar {
 .ttl p { margin: 0; font-size: .72rem; letter-spacing: .18em; color: var(--muted); }
 .ttl .q { margin: 2px 0 0; font-family: var(--serif); font-size: clamp(.9rem, 2vw, 1.02rem); letter-spacing: .02em; color: var(--ink); }
 .ttl h1 { margin: 2px 0 0; font-family: var(--serif); font-size: clamp(1.05rem, 2.6vw, 1.4rem); line-height: 1.35; text-wrap: balance; }
+.days { display: flex; gap: 6px; }
+.days a { font-size: .85rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--bg); }
+.days a.cur { background: var(--b2); border-color: var(--b2); color: #fff; font-weight: 700; }
+.days a:focus-visible { outline: 2px solid var(--b6); outline-offset: 2px; }
 .ctl { display: flex; flex-wrap: wrap; gap: 8px; }
 .ctl button {
   font: inherit; font-size: .85rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
@@ -83,6 +87,7 @@ svg { display: block; }
       <h1>自給自足ではなく、「天給自足」</h1>
       <p class="q">「お金があれば食べ物は買える」本当ですか？</p>
     </div>
+    <nav class="days" aria-label="3日間のマインドマップ"><a class="cur" aria-current="page">Day1</a><a href="https://claude.ai/artifact/AUWMdFUc1JFCZzxEvTbLjR" target="_blank" rel="noopener">Day2</a><a href="https://claude.ai/artifact/FEZtBUbS1yeA4pbBNYa7wJ" target="_blank" rel="noopener">Day3</a></nav>
     <div class="ctl">
       <button type="button" id="btn-next" class="main">次の枝を開く</button>
       <button type="button" id="btn-all">すべて開く</button>
