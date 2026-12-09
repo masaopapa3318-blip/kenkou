@@ -119,6 +119,7 @@ svg { display: block; }
       <button type="button" id="btn-next" class="main">次の枝を開く</button>
       <button type="button" id="btn-all">すべて開く</button>
       <button type="button" id="btn-reset">はじめに戻す</button>
+      <button type="button" id="btn-form" title="https://docs.google.com/forms/d/19aZNqQ0KdCbhJ3W0PFN84RAhHznVo3eAHUlGHFa2r0c/viewform">ワークのURLをコピー</button>
     </div>
     <p class="hint"><span class="lg lg-q">点線＝問いかけ</span><span class="lg lg-k">色つき＝大事な一言</span>枝をタップすると開閉します。</p>
   </header>
@@ -134,7 +135,7 @@ const DATA = {
       { t: "この3日間の形式", c: [
         { t: "視聴期限 96時間（4日間）\n後回しにせず、最後まで" },
         { t: "3日間のワークを書き終えた方に\n2つのプレゼント", c: [
-          { t: "天給自足 春号（4月号）の小冊子\n（菊芋のレシピ10種、\n陸稲の育苗の育て方、\n天給自足の詳細なども入っています）" },
+          { t: "天給自足 春号（4月号）の小冊子\n（菊芋のレシピ10種、\n陸稲の苗の育て方、\n天給自足の詳細なども入っています）" },
           { t: "3日間のマインドマップ\n（復習用）" } ] },
         { t: "Day3の最後に\n参加者だけの\n特別なご案内があります" } ] },
       { t: "3日間でたどる3つの段階", c: [
@@ -257,6 +258,7 @@ const DATA = {
       { t: "1 Day1で学んだこと\n印象に残ったこと・気づき" },
       { t: "2 あなたの食や健康の不安\nこれまでの失敗談" },
       { t: "3 Day2への期待" },
+      { t: "ワークの提出フォーム（タップで開く）", s: "docs.google.com/forms/d/19aZNq…", u: "https://docs.google.com/forms/d/19aZNqQ0KdCbhJ3W0PFN84RAhHznVo3eAHUlGHFa2r0c/viewform" },
       { k: "key", t: "3日間のワークを書き終えた方に\n春号の小冊子と\n3日間のマインドマップを\nプレゼント" },
       { t: "あと2日。\n毎日書いて、受け取ってください" }
     ]},
@@ -463,6 +465,15 @@ document.getElementById('btn-next').addEventListener('click', () => {
   stage.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'smooth' });
 });
 document.getElementById('btn-all').addEventListener('click', () => { openAll(DATA); render(); });
+// ワークのフォームURLをコピー（画面共有を止めてから、Zoomのチャットに貼る）
+const FORM_URL = 'https://docs.google.com/forms/d/19aZNqQ0KdCbhJ3W0PFN84RAhHznVo3eAHUlGHFa2r0c/viewform';
+document.getElementById('btn-form').addEventListener('click', async e => {
+  const b = e.currentTarget, done = msg => { b.textContent = msg; setTimeout(() => { b.textContent = 'ワークのURLをコピー'; }, 2500); };
+  try { await navigator.clipboard.writeText(FORM_URL); done('コピーしました'); }
+  catch (err) { const t = document.createElement('textarea'); t.value = FORM_URL; document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+    if (ok) done('コピーしました'); else window.prompt('このURLをコピーしてください', FORM_URL); }
+});
 document.getElementById('btn-reset').addEventListener('click', () => { step = -1; DATA.c.forEach(b => closeAll(b)); render(); document.getElementById('stage').scrollTo({ top: 0, left: 0 }); });
 
 const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -475,7 +486,7 @@ const SCRIPT = [
   { t: "まずはじめに", m: "約5分", s: "中心の「幸せに生きる最善の方法」を見せてから、「まずはじめに」を開く", p: [
     "皆さん、こんばんは❗️長野県原村のレジオン八ヶ岳で、天給自足実践塾を主宰しています藤巻正夫と申します。3日間の天給自足オンライン合宿にようこそ。今日から3日間、どうぞよろしくお願い致します。",
     "最初に、結論を先にお伝えします。最強の健康法と、幸せに生きる最善の方法。その本質は、天給自足で生きることです。（間）今はまだ、「どういうこと？」と思われるかもしれません。この3日間で、その意味をゆっくりお話ししていきます。",
-    "この合宿には、視聴期限があります。96時間、4日間です。後回しにしないで、ぜひ最後までお付き合いください。毎日、最後に「今日のワーク」があります。3日間のワークを書き終えた方には、2つのプレゼントがあります。一つ目は天給自足の春号、四月号の小冊子。菊芋のレシピ10種、陸稲の育苗の育て方、天給自足の詳細なども入っています。そして、二つ目は3日間のマインドマップです。復習に使って頂けます。そしてDay3の最後には、参加してくださった方だけの、特別なご案内もあります。楽しみにしていてください。",
+    "この合宿には、視聴期限があります。96時間、4日間です。後回しにしないで、ぜひ最後までお付き合いください。毎日、最後に「今日のワーク」があります。3日間のワークを書き終えた方には、2つのプレゼントがあります。一つ目は天給自足の春号、四月号の小冊子。菊芋のレシピ10種、陸稲の苗の育て方、天給自足の詳細なども入っています。そして、二つ目は3日間のマインドマップです。復習に使って頂けます。そしてDay3の最後には、参加してくださった方だけの、特別なご案内もあります。楽しみにしていてください。",
     "3日間は、3つの段階で進みます。",
     "Day1は「知る」。これからの時代、人間が生きる上で一番大切なこと。それが天給自足、自給自足だということをお話しします。",
     "Day2は「実践して育てる」。四季を通して、自分の手で安心を育ててゆく方法をお話ししてゆきます。",
@@ -563,6 +574,7 @@ const SCRIPT = [
   ]},
   { t: "今日のワーク", m: "約2分", s: "「今日のワーク」を開く", p: [
     "それでは、今日のワークです。Googleフォームから、次の3つを書いて出してください。フォームのリンクは、Zoomのチャットとオープンチャットにあります。",
+    "※ フォームのURL（画面共有を止めてから、Zoomのチャットに貼る）：https://docs.google.com/forms/d/19aZNqQ0KdCbhJ3W0PFN84RAhHznVo3eAHUlGHFa2r0c/viewform",
     "1つ目。Day1で学んだこと、印象に残ったこと、氣づいたこと。",
     "2つ目。あなたの食や健康の不安、これまでの失敗談。",
     "3つ目。Day2への期待。",
@@ -586,7 +598,7 @@ const PR = document.getElementById('prompter');
 function esc(s) { return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
 function line(p) {
   if (p.startsWith('【')) return `<p class="cue">${esc(p)}</p>`;
-  if (p.startsWith('※')) return `<p class="note">${esc(p)}</p>`;
+  if (p.startsWith('※')) return `<p class="note">${esc(p).replace(/(https?:\/\/[^\s）)]+)/g, '<a href="$1" target="_blank" rel="noopener" style="word-break:break-all">$1</a>')}</p>`;
   return `<p>${esc(p).replace(/（間）/g, '<span class="pause">間</span>')}</p>`;
 }
 function showScript(i) {

@@ -493,7 +493,7 @@ const PR = document.getElementById('prompter');
 function esc(s) { return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
 function line(p) {
   if (p.startsWith('【')) return `<p class="cue">${esc(p)}</p>`;
-  if (p.startsWith('※')) return `<p class="note">${esc(p)}</p>`;
+  if (p.startsWith('※')) return `<p class="note">${esc(p).replace(/(https?:\/\/[^\s）)]+)/g, '<a href="$1" target="_blank" rel="noopener" style="word-break:break-all">$1</a>')}</p>`;
   return `<p>${esc(p).replace(/（間）/g, '<span class="pause">間</span>')}</p>`;
 }
 function showScript(i) {
