@@ -219,7 +219,7 @@ const DATA = {
       { k: "q", t: "でも――\n土地・季節・その年の気候で\n育ち方は大きく違う\n一人で続けられますか？" },
       { k: "key", t: "続きは Day2\n「実践して育てる」で" }
     ]},
-    { t: "今日のワーク", s: "コメント欄に書いてください", c: [
+    { t: "今日のワーク", s: "Googleフォームから出してください\n（リンクはZoomのチャットとオープンチャットに）", c: [
       { t: "1 Day1で学んだこと\n印象に残ったこと・気づき" },
       { t: "2 あなたの食や健康の不安\nこれまでの失敗談" },
       { t: "3 Day2への期待" },
@@ -304,7 +304,7 @@ function boxSize(n) {
   const d = Math.min(n.depth, 3);
   const lines = n.t.split('\n');
   if (n.k === 'q') lines[0] = 'Q. ' + lines[0];
-  if (n.s) lines.push(n.s);
+  if (n.s) lines.push(...n.s.split('\n'));
   const w = Math.max(...lines.map(l => textW(l, FONT[d], d < 2 || n.k === 'key'))) + PAD_X[d] * 2 + (n.c ? 18 : 0);
   return { w: Math.ceil(w), h: lines.length * LINE_H[d] + PAD_Y[d] * 2, lines };
 }
@@ -378,7 +378,7 @@ function render(fade) {
       ts.setAttribute('x', PAD_X[d]);
       ts.setAttribute('y', PAD_Y[d] + LINE_H[d] * (i + 0.72));
       ts.textContent = line;
-      if (n.s && i === n.b.lines.length - 1) { ts.setAttribute('font-size', FONT[d] * 0.72); ts.setAttribute('fill', cssVar('--muted')); }
+      if (n.s && i >= n.b.lines.length - n.s.split('\n').length) { ts.setAttribute('font-size', FONT[d] * 0.72); ts.setAttribute('fill', cssVar('--muted')); }
       if (d === 1 && i === 0) ts.setAttribute('fill', col);
       t.append(ts);
     });

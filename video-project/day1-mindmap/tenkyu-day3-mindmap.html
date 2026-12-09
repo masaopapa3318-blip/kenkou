@@ -177,14 +177,14 @@ const DATA = {
     { t: "⑧ 特別なご案内", s: "3日間の参加者限定", c: [
       { k: "q", t: "現在地も志も\n一人ひとりちがう\nあなたの最短ルートは？" },
       { k: "key", t: "あなただけの\nオーダーメイド30分\n実践ロード構築相談会" },
-      { t: "通常30分1万円\n3日間の参加者は無料" },
+      { t: "3日間の参加者は無料" },
       { t: "お申し込みの方に\n小冊子「食がもたらす健康\n現在、過去、未来」をお送りします", c: [
         { t: "セッションまでに\n読んでおいてください" } ] },
       { k: "key", t: "あなたに最適な\n塾・講座のロードマップを\nご提案します" },
       { t: "お申し込み\n公式LINEに\n「天給自足、三十分セッション希望」" },
       { t: "視聴期限（96時間）内の\nお申し込みに限ります" }
     ]},
-    { t: "最後のワーク", s: "コメント欄に書いてください", c: [
+    { t: "最後のワーク", s: "Googleフォームから出してください\n（リンクはZoomのチャットとオープンチャットに）", c: [
       { t: "1 3日間の感想・レビュー" },
       { t: "2 ⑥の現在地チェックを\n書き出す\n30分セッションに\n持ってきてください" },
       { k: "key", t: "3日間のワークを書き終えた方に\n2つのプレゼント", c: [
@@ -239,7 +239,7 @@ function boxSize(n) {
   const d = Math.min(n.depth, 3);
   const lines = n.t.split('\n');
   if (n.k === 'q') lines[0] = 'Q. ' + lines[0];
-  if (n.s) lines.push(n.s);
+  if (n.s) lines.push(...n.s.split('\n'));
   const w = Math.max(...lines.map(l => textW(l, FONT[d], d < 2 || n.k === 'key'))) + PAD_X[d] * 2 + (n.c ? 18 : 0);
   return { w: Math.ceil(w), h: lines.length * LINE_H[d] + PAD_Y[d] * 2, lines };
 }
@@ -313,7 +313,7 @@ function render(fade) {
       ts.setAttribute('x', PAD_X[d]);
       ts.setAttribute('y', PAD_Y[d] + LINE_H[d] * (i + 0.72));
       ts.textContent = line;
-      if (n.s && i === n.b.lines.length - 1) { ts.setAttribute('font-size', FONT[d] * 0.72); ts.setAttribute('fill', cssVar('--muted')); }
+      if (n.s && i >= n.b.lines.length - n.s.split('\n').length) { ts.setAttribute('font-size', FONT[d] * 0.72); ts.setAttribute('fill', cssVar('--muted')); }
       if (d === 1 && i === 0) ts.setAttribute('fill', col);
       t.append(ts);
     });
