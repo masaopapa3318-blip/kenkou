@@ -468,6 +468,21 @@ a { color: inherit; }
   color: rgba(253,251,245,0.92);
   margin: 0 0 36px;
 }
+.entrance-notice {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(253,251,245,0.1);
+  border: 1px solid rgba(253,251,245,0.25);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(253,251,245,0.92);
+}
+.entrance-notice strong { color: var(--clay-soft); }
+.entrance-notice a { color: #fff; text-decoration: underline; white-space: nowrap; }
+.entrance-notice a:hover { color: var(--clay-soft); }
+
 .entrance-actions {
   display: flex;
   gap: 16px;
@@ -1495,6 +1510,44 @@ a.related-card .hub-link { display: inline-block; margin-top: 14px; }
   .week-pattern-day { padding: 10px 2px; }
   .week-pattern-day .wd-label { font-size: 0.68rem; }
 }
+
+/* ---------- Annual calendar month tabs ---------- */
+.cal-month-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 28px;
+}
+.cal-month-tab {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.cal-month-tab:hover { border-color: var(--clay-soft); color: var(--forest-deep); }
+.cal-month-tab.is-active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+.cal-month-panel { display: none; }
+.cal-month-panel.is-active { display: block; }
+.cal-month-panel-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--forest-deep);
+  margin: 0 0 6px;
+}
+
+/* ---------- Long-closure notice box ---------- */
+.closure-notice { border-left-color: var(--clay) !important; }
+.closure-notice h3 { display: flex; align-items: center; gap: 8px; }
+.closure-notice p + p { margin-top: 10px; }
 
 /* ---------- Video embed ---------- */
 .video-embed {
