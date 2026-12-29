@@ -62,6 +62,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// Annual calendar month tabs: click a month button to show that month's panel.
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.querySelectorAll(".cal-month-tab");
+  if (!tabs.length) return;
+  const panels = document.querySelectorAll(".cal-month-panel");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const month = tab.dataset.month;
+      tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+      panels.forEach((p) => p.classList.toggle("is-active", p.dataset.month === month));
+    });
+  });
+});
+
 // Scroll reveal: fade + rise elements into view as the page is scrolled.
 // Checked directly against each element's position (rather than relying only on
 // IntersectionObserver) so a jump-scroll (End key, scrollbar-track click, anchor
